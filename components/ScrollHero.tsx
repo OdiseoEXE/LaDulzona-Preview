@@ -18,12 +18,12 @@ const Pane = ({
 }) => (
   <div
     inert={!on}
-    className={`pointer-events-none absolute inset-0 flex items-center px-5 max-md:items-end max-md:pb-28 md:px-[6.5vw] ${
+    className={`pointer-events-none absolute inset-0 flex items-center px-6 max-md:justify-center max-md:text-center md:px-[6.5vw] ${
       right ? "justify-end text-right" : ""
     }`}
   >
     <div
-      className={`max-w-xl transition-all duration-700 ${
+      className={`w-full max-w-xl transition-all duration-700 ease-out ${
         on
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "translate-y-8 opacity-0"
@@ -35,7 +35,7 @@ const Pane = ({
 );
 
 const h2 =
-  "font-serif text-5xl font-semibold leading-[1.02] text-marfil md:text-7xl";
+  "font-serif text-4xl font-semibold leading-[1.05] text-marfil sm:text-5xl md:text-7xl";
 
 export default function ScrollHero() {
   const wrap = useRef<HTMLElement>(null);
@@ -47,8 +47,10 @@ export default function ScrollHero() {
   useEffect(() => {
     setReady(true);
 
-    const w = wrap.current!;
-    const v = vid.current!;
+    const w = wrap.current;
+    const v = vid.current;
+
+    if (!w || !v) return;
 
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -65,9 +67,11 @@ export default function ScrollHero() {
     const read = () => {
       const r = w.getBoundingClientRect();
 
+      const distance = r.height - window.innerHeight;
+
       target = Math.min(
         1,
-        Math.max(0, -r.top / (r.height - window.innerHeight))
+        Math.max(0, -r.top / distance)
       );
 
       setStage(
@@ -84,7 +88,7 @@ export default function ScrollHero() {
     const tick = () => {
       cur += (target - cur) * (reduce ? 1 : 0.14);
 
-      if (v.duration) {
+      if (v.duration && Number.isFinite(v.duration)) {
         const t = Math.min(
           cur * v.duration,
           v.duration - 0.05
@@ -101,19 +105,23 @@ export default function ScrollHero() {
 
     read();
 
-    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("scroll", read, {
+      passive: true,
+    });
+
     window.addEventListener("resize", read);
 
     raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
+
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
     };
   }, []);
 
-  // Animación individual de cada letra
+  // Animación de entrada de las letras
   const renderLetters = (word: string, offset = 0) =>
     [...word].map((c, i) => (
       <span
@@ -123,17 +131,13 @@ export default function ScrollHero() {
       >
         <span
           className={`inline-block transition-transform duration-700 ease-out ${
-            stage === 0
-              ? ready
-                ? "translate-y-0"
-                : "translate-y-full"
-              : "-translate-y-full"
+            ready ? "translate-y-0" : "translate-y-full"
           }`}
           style={{
             transitionDelay: `${(i + offset) * 60}ms`,
           }}
         >
-          {c}
+          {c === " " ? "\u00A0" : c}
         </span>
       </span>
     ));
@@ -169,15 +173,20 @@ export default function ScrollHero() {
         />
 
         {/* TÍTULO PRINCIPAL */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-
+        <div
+          className={`absolute inset-0 flex flex-col items-center justify-center px-4 text-center transition-all duration-500 ease-out ${
+            stage === 0
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-5 opacity-0"
+          }`}
+        >
           <h1
             aria-label="La Dulzona"
             className="font-serif font-semibold text-marfil [text-shadow:0_2px_30px_rgba(0,0,0,.25)]"
           >
 
-            {/* VERSIÓN MÓVIL: DOS LÍNEAS */}
-            <span className="flex flex-col items-center whitespace-nowrap leading-[0.88] md:hidden">
+            {/* MÓVIL: LA DULZONA EN DOS LÍNEAS */}
+            <span className="flex flex-col items-center whitespace-nowrap text-[clamp(64px,17vw,112px)] leading-[0.88] md:hidden">
               <span className="block">
                 {renderLetters("LA", 0)}
               </span>
@@ -187,17 +196,18 @@ export default function ScrollHero() {
               </span>
             </span>
 
-            {/* VERSIÓN ORDENADOR: UNA LÍNEA */}
+            {/* ORDENADOR: UNA SOLA LÍNEA */}
             <span className="hidden whitespace-nowrap text-[clamp(52px,15vw,240px)] leading-none md:block">
               {renderLetters(T)}
             </span>
 
           </h1>
 
+          {/* SUBTÍTULO */}
           <p
             className={`mt-5 text-lg text-crema transition-opacity duration-700 md:mt-3 md:text-2xl ${
               stage === 0 && ready
-                ? "opacity-100 delay-700"
+                ? "opacity-100 delay-500"
                 : "opacity-0"
             }`}
           >
@@ -222,7 +232,7 @@ export default function ScrollHero() {
             Naranja, limón y mandarina
           </h2>
 
-          <p className="mt-5 text-lg text-crema">
+          <p className="mt-5 text-base leading-relaxed text-crema sm:text-lg">
             Cultivamos, seleccionamos y comercializamos
             cítricos murcianos, con origen mediterráneo
             y vocación nacional.
@@ -235,7 +245,7 @@ export default function ScrollHero() {
             Del campo murciano al comprador
           </h2>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <Btn href="/citricos">
               Conoce nuestros cítricos
             </Btn>
@@ -248,8 +258,10 @@ export default function ScrollHero() {
 
         {/* INDICADOR DE SCROLL */}
         <div
-          className={`absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-semibold text-crema transition-opacity duration-500 ${
-            stage === 0 ? "opacity-100" : "opacity-0"
+          className={`absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap text-[11px] font-semibold text-crema transition-opacity duration-500 ${
+            stage === 0
+              ? "opacity-100"
+              : "pointer-events-none opacity-0"
           }`}
         >
           <span className="relative block h-8 w-5 rounded-full border border-marfil/70">
