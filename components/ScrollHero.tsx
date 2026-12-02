@@ -6,8 +6,10 @@ import { asset } from "@/lib/asset";
 
 const T = "LA DULZONA";
 
-// public/video/frames/001.webp … 120.webp: secuencia ligera que se usa en móviles
+// Móvil: public/video/sheet-1.webp … sheet-4.webp, 4 hojas de 30 fotogramas (6 columnas × 5 filas, 450×600 cada uno)
 const FRAMES = 120;
+const PER = 30;
+const COLS = 6;
 
 const Pane = ({
   on,
@@ -69,7 +71,6 @@ export default function ScrollHero() {
     let target = 0;
     let cur = 0;
     let raf = 0;
-    let next = FRAMES;
     let draw: (p: number) => void = () => {};
 
     if (mode === "video") {
@@ -102,44 +103,39 @@ export default function ScrollHero() {
       c.width = 450;
       c.height = 600;
 
-      const imgs: HTMLImageElement[] = [];
+      const sheets: HTMLImageElement[] = [];
       let shown = -1;
-      let active = 0;
-      next = 0;
 
-      const pump = () => {
-        while (active < 6 && next < FRAMES) {
-          const i = next++;
-          active++;
+      for (let n = 0; n < FRAMES / PER; n++) {
+        const im = new Image();
 
-          const im = new Image();
+        im.onload = () => {
+          sheets[n] = im;
+        };
 
-          im.onload = () => {
-            imgs[i] = im;
-            active--;
-            pump();
-          };
-
-          im.onerror = () => {
-            active--;
-            pump();
-          };
-
-          im.src = asset(
-            `/video/frames/${String(i + 1).padStart(3, "0")}.webp`
-          );
-        }
-      };
-
-      pump();
+        im.src = asset(`/video/sheet-${n + 1}.webp`);
+      }
 
       draw = (p) => {
         let j = Math.min(FRAMES - 1, Math.round(p * (FRAMES - 1)));
 
-        while (j >= 0 && !imgs[j]) j--;
+        while (j >= 0 && !sheets[Math.floor(j / PER)]) j--;
 
         if (j >= 0 && j !== shown) {
-          ctx.drawImage(imgs[j], 0, 0);
+          const k = j % PER;
+
+          ctx.drawImage(
+            sheets[Math.floor(j / PER)],
+            (k % COLS) * 450,
+            Math.floor(k / COLS) * 600,
+            450,
+            600,
+            0,
+            0,
+            450,
+            600
+          );
+
           shown = j;
         }
       };
@@ -176,8 +172,6 @@ export default function ScrollHero() {
     raf = requestAnimationFrame(tick);
 
     return () => {
-      next = FRAMES;
-
       cancelAnimationFrame(raf);
 
       window.removeEventListener("scroll", read);
