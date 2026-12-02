@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +5,9 @@ import { Btn } from "./ui";
 import { asset } from "@/lib/asset";
 
 const T = "LA DULZONA";
+
+// public/video/frames/001.webp … 120.webp: secuencia ligera que se usa en móviles
+const FRAMES = 120;
 
 const Pane = ({
   on,
@@ -40,17 +42,25 @@ const h2 =
 export default function ScrollHero() {
   const wrap = useRef<HTMLElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
+  const cvs = useRef<HTMLCanvasElement>(null);
 
   const [stage, setStage] = useState(0);
   const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<"" | "video" | "frames">("");
 
+  // Decide si se usa el vídeo (ordenador) o la secuencia de fotogramas (móvil)
   useEffect(() => {
     setReady(true);
+    setMode(
+      window.matchMedia("(max-width: 900px)").matches ? "frames" : "video"
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!mode) return;
 
     const w = wrap.current;
-    const v = vid.current;
-
-    if (!w || !v) return;
+    if (!w) return;
 
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -58,47 +68,99 @@ export default function ScrollHero() {
 
     let target = 0;
     let cur = 0;
-    let last = -1;
     let raf = 0;
+    let next = FRAMES;
+    let draw: (p: number) => void = () => {};
 
-    v.muted = true;
-    v.pause();
+    if (mode === "video") {
+      // Ordenador: se mueve el vídeo con el scroll
+      const v = vid.current;
+      if (!v) return;
+
+      let last = -1;
+
+      v.muted = true;
+      v.pause();
+
+      draw = (p) => {
+        if (!v.duration || !Number.isFinite(v.duration)) return;
+
+        const t = Math.min(p * v.duration, v.duration - 0.05);
+
+        if (Math.abs(t - last) > 0.015) {
+          last = t;
+          v.currentTime = t;
+        }
+      };
+    } else {
+      // Móvil: en vez de buscar dentro del vídeo (va a tirones),
+      // se dibujan fotogramas ya cargados en un canvas
+      const c = cvs.current;
+      const ctx = c?.getContext("2d");
+      if (!c || !ctx) return;
+
+      c.width = 450;
+      c.height = 600;
+
+      const imgs: HTMLImageElement[] = [];
+      let shown = -1;
+      let active = 0;
+      next = 0;
+
+      const pump = () => {
+        while (active < 6 && next < FRAMES) {
+          const i = next++;
+          active++;
+
+          const im = new Image();
+
+          im.onload = () => {
+            imgs[i] = im;
+            active--;
+            pump();
+          };
+
+          im.onerror = () => {
+            active--;
+            pump();
+          };
+
+          im.src = asset(
+            `/video/frames/${String(i + 1).padStart(3, "0")}.webp`
+          );
+        }
+      };
+
+      pump();
+
+      draw = (p) => {
+        let j = Math.min(FRAMES - 1, Math.round(p * (FRAMES - 1)));
+
+        while (j >= 0 && !imgs[j]) j--;
+
+        if (j >= 0 && j !== shown) {
+          ctx.drawImage(imgs[j], 0, 0);
+          shown = j;
+        }
+      };
+    }
 
     const read = () => {
       const r = w.getBoundingClientRect();
 
       const distance = r.height - window.innerHeight;
 
-      target = Math.min(
-        1,
-        Math.max(0, -r.top / distance)
-      );
+      target = Math.min(1, Math.max(0, -r.top / distance));
 
       setStage(
-        target < 0.2
-          ? 0
-          : target < 0.45
-          ? 1
-          : target < 0.7
-          ? 2
-          : 3
+        target < 0.2 ? 0 : target < 0.45 ? 1 : target < 0.7 ? 2 : 3
       );
     };
 
     const tick = () => {
       cur += (target - cur) * (reduce ? 1 : 0.14);
 
-      if (v.duration && Number.isFinite(v.duration)) {
-        const t = Math.min(
-          cur * v.duration,
-          v.duration - 0.05
-        );
-
-        if (Math.abs(t - last) > 0.015) {
-          last = t;
-          v.currentTime = t;
-        }
-      }
+      draw(cur);
 
       raf = requestAnimationFrame(tick);
     };
@@ -114,12 +176,14 @@ export default function ScrollHero() {
     raf = requestAnimationFrame(tick);
 
     return () => {
+      next = FRAMES;
+
       cancelAnimationFrame(raf);
 
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
     };
-  }, []);
+  }, [mode]);
 
   // Animación de entrada de las letras
   const renderLetters = (word: string, offset = 0) =>
@@ -150,17 +214,36 @@ export default function ScrollHero() {
     >
       <div className="sticky top-0 h-svh overflow-hidden text-marfil">
 
-        {/* VÍDEO DE FONDO */}
-        <video
-          ref={vid}
-          className="absolute inset-0 h-full w-full object-cover"
-          src={asset("/video/hero.mp4")}
-          poster={asset("/video/hero.jpg")}
-          muted
-          playsInline
-          preload="auto"
+        {/* IMAGEN DE PORTADA (se ve mientras carga el fondo) */}
+        <img
+          src={asset("/video/hero.jpg")}
+          alt=""
           aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
         />
+
+        {/* FONDO: VÍDEO EN ORDENADOR */}
+        {mode === "video" && (
+          <video
+            ref={vid}
+            className="absolute inset-0 h-full w-full object-cover"
+            src={asset("/video/hero.mp4")}
+            poster={asset("/video/hero.jpg")}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* FONDO: FOTOGRAMAS EN MÓVIL */}
+        {mode === "frames" && (
+          <canvas
+            ref={cvs}
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
 
         {/* OSCURECIMIENTO */}
         <div
