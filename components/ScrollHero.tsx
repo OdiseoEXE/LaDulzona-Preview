@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Btn } from "./ui";
 import { asset } from "@/lib/asset";
 
-const T = "LA DULZONA";
+const T = "CÍTRICOS";
 
 // public/video/frames/001.webp … 120.webp: secuencia ligera que se usa en móviles
 const FRAMES = 120;
@@ -264,18 +264,18 @@ export default function ScrollHero() {
           }`}
         >
           <h1
-            aria-label="La Dulzona"
+            aria-label="Cítricos de Murcia"
             className="font-serif font-semibold text-marfil [text-shadow:0_2px_30px_rgba(0,0,0,.25)]"
           >
 
-            {/* MÓVIL: LA DULZONA EN DOS LÍNEAS */}
+            {/* TÍTULO EN DOS LÍNEAS PARA MÓVIL */}
             <span className="flex flex-col items-center whitespace-nowrap text-[clamp(64px,17vw,112px)] leading-[0.88] md:hidden">
               <span className="block">
-                {renderLetters("LA", 0)}
+                {renderLetters("CÍTRICOS", 0)}
               </span>
 
               <span className="block">
-                {renderLetters("DULZONA", 3)}
+                {renderLetters("DE MURCIA", 8)}
               </span>
             </span>
 
