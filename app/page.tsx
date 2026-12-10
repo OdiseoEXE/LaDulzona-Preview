@@ -3,7 +3,7 @@ import ScrollHero from "@/components/ScrollHero";
 import Photo from "@/components/Photo";
 import { Section, Btn, Fa } from "@/components/ui";
 import { PAGES, PRODUCTS } from "@/lib/site";
-export const metadata = { title: { absolute: "La Dulzona | Cítricos de Murcia: naranjas, limones y mandarinas" }, description: "Proveedor de cítricos de Murcia para mayoristas y distribuidores. Cultivo propio, aprovisionamiento y distribución nacional.", alternates: { canonical: "/" } };
+export const metadata = { title: { absolute: "Cítricos de Murcia: naranjas, limones y mandarinas" }, description: "Proveedor de cítricos de Murcia para mayoristas y distribuidores. Cultivo propio, aprovisionamiento y distribución nacional.", alternates: { canonical: "/" } };
 const phases = PAGES.find((p) => p.slug === "nuestro-trabajo")!.blocks;
 const PH = ["fa-tractor", "fa-handshake", "fa-truck-fast"];
 const facts = [["fa-location-dot", "Origen en la Región de Murcia"], ["fa-seedling", "Producción propia y aprovisionamiento"], ["fa-truck-fast", "Venta profesional por volumen"]];
@@ -18,7 +18,7 @@ export default function Home() {
       <Section>
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div><p className="k">Quiénes somos</p><h2 className="text-4xl md:text-5xl">Una empresa murciana con vocación nacional</h2>
-            <p className="mt-5 max-w-prose text-lg">La Dulzona la impulsan dos jóvenes socios que trabajan tierras propias y compran cosechas a otros agricultores de Murcia para llevarlas a mayoristas, distribuidores y mercados de toda España.</p>
+            <p className="mt-5 max-w-prose text-lg">El proyecto lo impulsan dos jóvenes socios que trabajan tierras propias y compran cosechas a otros agricultores de Murcia para llevarlas a mayoristas, distribuidores y mercados de toda España.</p>
             <div className="mt-8"><Btn href="/quienes-somos" dark>Conoce el proyecto</Btn></div></div>
           <div className="pb-3.5 pr-3.5"><Photo name="quienes-somos" alt="Mano recogiendo una naranja del árbol" label="los socios en la finca" className="shape fl h-[460px] w-full" /></div>
         </div>
