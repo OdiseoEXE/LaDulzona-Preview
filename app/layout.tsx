@@ -11,18 +11,18 @@ const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   robots: process.env.NEXT_PUBLIC_NOINDEX ? { index: false, follow: false } : undefined,
-  title: { default: "La Dulzona | Cítricos de Murcia", template: "%s | La Dulzona" },
-  description: "La Dulzona cultiva, selecciona y comercializa cítricos de Murcia para mayoristas y distribuidores de toda España.",
-  openGraph: { siteName: "La Dulzona", locale: "es_ES", type: "website" },
+  title: { default: "Cítricos de Murcia", template: "%s | Cítricos de Murcia" },
+  description: "Cultivo, selección y comercialización de cítricos de Murcia para mayoristas y distribuidores de toda España.",
+  openGraph: { locale: "es_ES", type: "website" },
   verification: { google: process.env.NEXT_PUBLIC_GSC_TOKEN },
 };
-const org = { "@context": "https://schema.org", "@type": "Organization", name: "La Dulzona", url: SITE.url, logo: `${SITE.url}/logo.png`, description: "Cultivo y comercialización de cítricos de la Región de Murcia.", areaServed: "ES", address: { "@type": "PostalAddress", addressRegion: "Región de Murcia", addressCountry: "ES" } };
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-3">Saltar al contenido</a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
+        
         <Header />
         <main id="main">{children}</main>
         <footer className="bg-bosque py-12 text-crema">
