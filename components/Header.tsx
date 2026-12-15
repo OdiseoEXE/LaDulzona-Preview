@@ -31,7 +31,7 @@ export default function Header() {
       <header className={`fixed inset-x-0 top-0 z-30 transition-colors duration-300 ${past ? "bg-marfil/95 text-grafito shadow-sm backdrop-blur" : "text-marfil"}`}>
         <div className={`grid grid-cols-[1fr_auto_1fr] items-start px-5 md:px-[6.5vw] ${past ? "py-3" : "pt-[30px]"}`}>
           <nav aria-label="Principal" className={`hidden pt-2 text-[13px] font-medium md:flex ${gap}`}>{row(L)}</nav>
-          <Link href="/" className="col-start-2 flex flex-col items-center"><Logo light={!past} className={past ? "h-12" : "h-16 md:h-20"} /></Link>
+          <Link href="/" className="col-start-2 flex flex-col items-center"><Logo className={past ? "h-12" : "h-16 md:h-20"} /></Link>
           <div className="col-start-3 flex justify-end">
             <nav aria-label="Secundaria" className={`hidden pt-2 text-[13px] font-medium md:flex ${gap}`}>{row(R)}</nav>
             {menu("md:hidden")}
@@ -42,10 +42,12 @@ export default function Header() {
   }
   return (
     <header className="sticky top-0 z-20 border-b border-bosque/10 bg-marfil/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link href="/"><Logo /></Link>
-        <nav aria-label="Principal" className="hidden items-center gap-6 text-sm font-medium lg:flex">{links}{cta}</nav>
-        {menu("lg:hidden")}
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 py-2">
+        <Link href="/" aria-label="La Dulzona, inicio" className="flex shrink-0 items-center">
+          <Logo className="h-10 w-auto md:h-11" />
+        </Link>
+        <nav aria-label="Principal" className="hidden items-center gap-5 text-[13px] font-medium xl:flex">{links}{cta}</nav>
+        {menu("xl:hidden")}
       </div>
     </header>
   );

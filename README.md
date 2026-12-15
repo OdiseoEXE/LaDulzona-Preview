@@ -1,4 +1,4 @@
-# La Dulzona — web corporativa
+# LD — web corporativa
 Next.js 15 (App Router) · TypeScript · Tailwind 3.
 
 ## Ejecutar
@@ -11,7 +11,7 @@ Mediterránea premium y editorial: verde bosque dominante, naranja solo en CTA y
 
 ## Logotipo
 Logo oficial en public/logo.png (fondos claros) y public/logo-light.png (versión clara para fondos oscuros); el favicon es app/icon.png (la naranja). Se usa desde components/Logo.tsx. Lo siguiente era la propuesta provisional:
-Corte de cítrico (círculo naranja con gajos marfil) junto a «LA DULZONA» en serif: components/Logo.tsx.
+Identidad visual LD: símbolo de iniciales con hoja y arco naranja. Se utiliza en components/Logo.tsx y como icono del sitio.
 
 ## Dónde editar
 - lib/site.ts: textos, navegación, productos, title/description por página.
@@ -23,7 +23,7 @@ Corte de cítrico (círculo naranja con gajos marfil) junto a «LA DULZONA» en 
 Fotos reales, datos de producto (aparecen como «pendiente de confirmar»), certificaciones, política de privacidad y cookies, GA4 con consentimiento, schema Product cuando existan fichas comerciales reales.
 
 ## Diseño e iconos
-Estilo de la demo de referencia (botones redondeados, tarjetas con borde de color, imagen con forma orgánica) con la paleta de La Dulzona. Iconos: Font Awesome Free (`@fortawesome/fontawesome-free`, ya en package.json). Las fotos de public/img son provisionales (naranja, quienes-somos, nuestro-trabajo, calidad-y-trazabilidad, distribucion-nacional, agricultores, contacto); limón y mandarina siguen con marcador.
+Estilo de la demo de referencia (botones redondeados, tarjetas con borde de color, imagen con forma orgánica) con la paleta visual del proyecto. Iconos: Font Awesome Free (`@fortawesome/fontawesome-free`, ya en package.json). Las fotos de public/img son provisionales (naranja, quienes-somos, nuestro-trabajo, calidad-y-trazabilidad, distribucion-nacional, agricultores, contacto); limón y mandarina siguen con marcador.
 
 ## Publicar en GitHub Pages (demo para el cliente)
 Sube el proyecto a un repositorio público, en Settings > Pages elige Source: GitHub Actions, y cada `git push` a `main` publica en https://USUARIO.github.io/NOMBRE-REPO/ (workflow en .github/workflows/deploy.yml). La demo se publica con noindex y los formularios no envían nada hasta definir NEXT_PUBLIC_FORM_URL (p. ej. Formspree). Para alojamiento con servidor (Vercel, Netlify...) se puede recuperar la API de formularios desde extras/lead-route.ts.txt (app/api/lead/route.ts) quitando `output: "export"` de next.config.mjs.

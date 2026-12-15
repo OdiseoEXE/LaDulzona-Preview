@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Btn } from "./ui";
 import { asset } from "@/lib/asset";
 
-const T = "CÍTRICOS";
+
 
 // public/video/frames/001.webp … 120.webp: secuencia ligera que se usa en móviles
 const FRAMES = 120;
@@ -263,27 +263,8 @@ export default function ScrollHero() {
               : "pointer-events-none -translate-y-5 opacity-0"
           }`}
         >
-          <h1
-            aria-label="Cítricos de Murcia"
-            className="font-serif font-semibold text-marfil [text-shadow:0_2px_30px_rgba(0,0,0,.25)]"
-          >
-
-            {/* TÍTULO EN DOS LÍNEAS PARA MÓVIL */}
-            <span className="flex flex-col items-center whitespace-nowrap text-[clamp(64px,17vw,112px)] leading-[0.88] md:hidden">
-              <span className="block">
-                {renderLetters("CÍTRICOS", 0)}
-              </span>
-
-              <span className="block">
-                {renderLetters("DE MURCIA", 8)}
-              </span>
-            </span>
-
-            {/* ORDENADOR: UNA SOLA LÍNEA */}
-            <span className="hidden whitespace-nowrap text-[clamp(52px,15vw,240px)] leading-none md:block">
-              {renderLetters(T)}
-            </span>
-
+          <h1 aria-label="LD" className="flex justify-center">
+            <img src={asset("/logo-ld.webp")} alt="LD" className="w-[min(48vw,280px)] drop-shadow-2xl md:w-[320px]" />
           </h1>
 
           {/* SUBTÍTULO */}
@@ -294,14 +275,14 @@ export default function ScrollHero() {
                 : "opacity-0"
             }`}
           >
-            Cítricos de Murcia
+            Selección de cítricos para el mercado profesional
           </p>
         </div>
 
         {/* ESCENA 1 */}
         <Pane on={stage === 1}>
           <p className="k !text-citrico">
-            Cítricos de Murcia
+            Selección de cítricos para el mercado profesional
           </p>
 
           <h2 className={h2}>

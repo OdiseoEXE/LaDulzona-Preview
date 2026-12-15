@@ -1,15 +1,43 @@
-export const SITE = { name: "Cítricos de Murcia", url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com" };
+export const SITE = { name: "LD", url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com" };
 export const NAV = [["Quiénes somos", "/quienes-somos"], ["Cítricos", "/citricos"], ["Nuestro trabajo", "/nuestro-trabajo"], ["Calidad", "/calidad-y-trazabilidad"], ["Distribución", "/distribucion-nacional"], ["Agricultores", "/agricultores"]] as const;
 export const PENDING = "Información pendiente de confirmar.";
 export const SPECS = ["Variedades", "Calendario de disponibilidad", "Calibres", "Formatos de comercialización", "Características del producto", "Presentaciones y embalajes", "Información técnica"];
-export const PRODUCTS = [
-  { slug: "naranja", name: "Naranja", title: "Naranjas de Murcia al por mayor", desc: "Naranjas de Murcia para mayoristas y distribuidores: cultivo propio y aprovisionamiento a agricultores murcianos. Solicita presupuesto.", lead: "Nuestro producto protagonista: naranja murciana para compradores profesionales de toda España." },
-  { slug: "limon", name: "Limón", title: "Proveedor de limón de Murcia", desc: "Limón de la Región de Murcia para distribuidores y mercados. Venta profesional por volumen. Solicita presupuesto.", lead: "Limón de la Región de Murcia para distribuidores, mayoristas y mercados centrales." },
-  { slug: "mandarina", name: "Mandarina", title: "Mandarinas de Murcia para distribución", desc: "Mandarinas de Murcia para venta profesional y distribución nacional de cítricos. Solicita presupuesto.", lead: "Mandarina murciana para venta profesional y distribución nacional." },
+
+export type Variety = { name: string; harvest: string; description: string; calibres: string };
+export type Product = { slug: string; name: string; title: string; desc: string; lead: string; varieties: Variety[]; calibreNote: string };
+export const PRODUCTS: Product[] = [
+  {
+    slug: "naranja", name: "Naranja", title: "Naranjas | LD", desc: "Variedades Navelina, Navel Powell y Valencia Late. Calendario de recolección y calibres comerciales.", lead: "Naranjas seleccionadas para el mercado profesional, con variedades de distintas épocas de campaña.",
+    calibreNote: "Escala comercial de naranja según diámetro ecuatorial: calibre 0 (92–110 mm), 1 (87–100), 2 (84–96), 3 (81–92), 4 (77–88), 5 (73–84), 6 (70–80), 7 (67–76), 8 (64–73), 9 (62–70), 10 (60–68), 11 (58–66), 12 (56–63) y 13 (53–60). Calibre mínimo reglamentario: 53 mm.",
+    varieties: [
+      { name: "Navelina", harvest: "Octubre – enero", description: "Naranja del grupo Navel, de recolección temprana. Fruto generalmente redondeado, de buen tamaño, piel de color naranja intenso y pulpa jugosa, con sabor dulce y equilibrado. No suele presentar semillas.", calibres: "Calibres comerciales 0–13 · 53–110 mm (según selección y lote)." },
+      { name: "Navel Powell", harvest: "Febrero – mayo", description: "Variedad tardía del grupo Navel. Destaca por prolongar la campaña de naranja de mesa, con frutos de buen tamaño, pulpa jugosa y sabor dulce, normalmente sin semillas. Su comportamiento puede variar según zona y campaña.", calibres: "Calibres comerciales 0–13 · 53–110 mm (según selección y lote)." },
+      { name: "Valencia Late", harvest: "Marzo – junio", description: "Naranja tardía de tipo Valencia, apreciada tanto para mesa como para zumo. Presenta pulpa abundante y muy jugosa, sabor equilibrado entre dulzor y acidez y, habitualmente, algunas semillas. Permite alargar la disponibilidad de naranja.", calibres: "Calibres comerciales 0–13 · 53–110 mm (según selección y lote)." }
+    ]
+  },
+  {
+    slug: "limon", name: "Limón", title: "Limones | LD", desc: "Variedades Fino o Primofiori, Verna y Eureka. Calendario de recolección y calibres comerciales.", lead: "Limones de distintas variedades y ciclos de recolección para responder a las necesidades del canal profesional.",
+    calibreNote: "Escala comercial de limón según diámetro ecuatorial: calibre 0 (79–90 mm), 1 (72–83), 2 (68–78), 3 (63–72), 4 (58–67), 5 (53–62), 6 (48–57) y 7 (45–52). Calibre mínimo reglamentario: 45 mm.",
+    varieties: [
+      { name: "Fino o Primofiori", harvest: "Octubre – febrero (con posibles cosechas adicionales)", description: "Limón de campaña principal, de forma ovalada y piel fina o de grosor medio, con alto contenido en zumo y acidez marcada. Es una de las variedades más habituales en el mercado español y se recolecta principalmente durante los meses de otoño, invierno y comienzo de primavera.", calibres: "Calibres comerciales 0–7 · 45–90 mm (según selección y lote)." },
+      { name: "Verna", harvest: "Febrero – julio", description: "Variedad española tardía que contribuye a cubrir el tramo final de la campaña. Produce frutos de tamaño generalmente grande, forma alargada, piel algo más gruesa y pulpa jugosa y ácida. Puede presentar mamelón y, por lo general, pocas semillas.", calibres: "Calibres comerciales 0–7 · 45–90 mm (según selección y lote)." },
+      { name: "Eureka", harvest: "Octubre – febrero (con posibles cosechas adicionales)", description: "Limón de origen estadounidense, de fruto elíptico y piel relativamente fina, con pulpa muy jugosa y sabor ácido. Puede producir varias floraciones, por lo que su disponibilidad puede extenderse y variar de una explotación a otra.", calibres: "Calibres comerciales 0–7 · 45–90 mm (según selección y lote)." }
+    ]
+  },
+  {
+    slug: "mandarina", name: "Mandarina", title: "Mandarinas | LD", desc: "Variedades Arrufatina, Clemenules, Orogrande y Hernandina. Calendario de recolección y calibres comerciales.", lead: "Mandarinas de variedades tempranas, de media estación y tardías para una campaña escalonada.",
+    calibreNote: "Escala comercial de mandarinas según diámetro ecuatorial: calibre 1-XXX (78 mm o más), 1-XX (67–78), 1 o 1-X (63–74), 2 (58–69), 3 (54–64), 4 (50–60), 5 (46–56), 6 (43–52), 7 (41–48), 8 (39–46), 9 (37–44) y 10 (35–42). Para clementinas, el mínimo reglamentario es 35 mm; para otras mandarinas, 45 mm.",
+    varieties: [
+      { name: "Arrufatina", harvest: "Octubre – noviembre", description: "Clementina de maduración temprana. Sus frutos son de tamaño medio a grande, de color naranja intenso, forma ligeramente achatada y pulpa tierna y jugosa. Es fácil de pelar y presenta un sabor dulce con buen equilibrio.", calibres: "Calibres comerciales 1-XXX a 10 · desde 35 mm en clementinas (según selección y lote)." },
+      { name: "Clemenules", harvest: "Noviembre – enero", description: "Clementina de media estación muy apreciada por su calidad organoléptica. Fruto de buen tamaño, piel naranja, fácil de pelar, pulpa tierna y abundante zumo. Su sabor es dulce y agradable, con acidez moderada.", calibres: "Calibres comerciales 1-XXX a 10 · desde 35 mm en clementinas (según selección y lote)." },
+      { name: "Orogrande", harvest: "Noviembre – enero", description: "Clementina de época similar a Clemenules, con frutos de buen calibre, color naranja intenso y presentación atractiva. Ofrece pulpa jugosa, textura agradable y facilidad de pelado, adecuada para consumo en fresco.", calibres: "Calibres comerciales 1-XXX a 10 · desde 35 mm en clementinas (según selección y lote)." },
+      { name: "Hernandina", harvest: "Enero – febrero", description: "Clementina tardía que prolonga la campaña después de las variedades de media estación. Sus frutos presentan color naranja, piel fina y fácil de pelar, con pulpa jugosa y sabor dulce ligeramente acidulado.", calibres: "Calibres comerciales 1-XXX a 10 · desde 35 mm en clementinas (según selección y lote)." }
+    ]
+  }
 ];
 export type Page = { slug: string; title: string; desc: string; h1: string; intro: string; photo: string; blocks: { h: string; p: string }[]; form?: "agricultores" | "contacto"; body?: string[]; quote?: string };
 export const PAGES: Page[] = [
-  { slug: "quienes-somos", title: "Quiénes somos: tradición, juventud y pasión por el campo", desc: "Dos jóvenes socios con una misma pasión: el campo. Conoce el proyecto agrario de cítricos de Murcia con visión de futuro.", h1: "Tradición, juventud y pasión por el campo", photo: "los dos socios en la finca", intro: "Somos una empresa agraria formada por dos jóvenes socios emprendedores que compartimos una misma pasión: el campo y el compromiso de mantener vivo el legado del sector agrícola.", blocks: [],
+  { slug: "quienes-somos", title: "Quiénes somos: tradición, juventud y pasión por el campo", desc: "Dos jóvenes socios con una misma pasión: el campo. Conoce nuestro proyecto agrícola y nuestra visión de futuro.", h1: "Tradición, juventud y pasión por el campo", photo: "los dos socios en la finca", intro: "Somos una empresa agraria formada por dos jóvenes socios emprendedores que compartimos una misma pasión: el campo y el compromiso de mantener vivo el legado del sector agrícola.", blocks: [],
     body: [
       "Nacemos con la ilusión, la responsabilidad y las ganas de continuar una tradición que ha pasado de generación en generación, apostando por una agricultura moderna, cercana y comprometida con la calidad de nuestros productos.",
       "Nuestra actividad se centra principalmente en la comercialización y venta de cítricos, ofreciendo una selección de naranjas, limones y mandarinas, además de desarrollar nuestra actividad en el sector hortícola.",

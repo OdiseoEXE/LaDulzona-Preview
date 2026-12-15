@@ -11,8 +11,8 @@ const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   robots: process.env.NEXT_PUBLIC_NOINDEX ? { index: false, follow: false } : undefined,
-  title: { default: "Cítricos de Murcia", template: "%s | Cítricos de Murcia" },
-  description: "Cultivo, selección y comercialización de cítricos de Murcia para mayoristas y distribuidores de toda España.",
+  title: { default: "LD | Catálogo de cítricos", template: "%s | LD" },
+  description: "Catálogo profesional de naranjas, limones y mandarinas. Variedades, calendarios de recolección y calibres comerciales.",
   openGraph: { locale: "es_ES", type: "website" },
   verification: { google: process.env.NEXT_PUBLIC_GSC_TOKEN },
 };
@@ -27,7 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="main">{children}</main>
         <footer className="bg-bosque py-12 text-crema">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-8 px-5 text-sm">
-            <div><Logo light className="h-24" /><p className="mt-2">De nuestra tierra, a toda España.</p></div>
+            <div><Logo className="h-24" /><p className="mt-2">De nuestra tierra, a toda España.</p></div>
             <nav aria-label="Pie" className="grid gap-2">{NAV.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/contacto">Contacto comercial</Link></nav>
           </div>
         </footer>

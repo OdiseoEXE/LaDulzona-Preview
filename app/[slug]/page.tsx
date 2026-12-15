@@ -25,7 +25,7 @@ export default async function Page({ params }: P) {
   return (
     <>
       <div className="bg-bosque py-16 text-marfil"><div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-        <div className="rise"><p className="k !text-citrico">Cítricos de Murcia</p><h1 className="text-4xl text-marfil md:text-6xl">{p.h1}</h1><p className="mt-6 text-lg text-crema">{p.intro}</p></div>
+        <div className="rise"><p className="k !text-citrico">LD · Proyecto agrícola</p><h1 className="text-4xl text-marfil md:text-6xl">{p.h1}</h1><p className="mt-6 text-lg text-crema">{p.intro}</p></div>
         <div className="pb-3.5 pr-3.5"><Photo name={p.slug} alt={p.photo} label={p.photo} className="shape fl h-[380px] w-full" /></div>
       </div></div>
       {p.body && (

@@ -3,7 +3,7 @@ import ScrollHero from "@/components/ScrollHero";
 import Photo from "@/components/Photo";
 import { Section, Btn, Fa } from "@/components/ui";
 import { PAGES, PRODUCTS } from "@/lib/site";
-export const metadata = { title: { absolute: "Cítricos de Murcia: naranjas, limones y mandarinas" }, description: "Proveedor de cítricos de Murcia para mayoristas y distribuidores. Cultivo propio, aprovisionamiento y distribución nacional.", alternates: { canonical: "/" } };
+export const metadata = { title: { absolute: "LD | Naranjas, limones y mandarinas" }, description: "Catálogo de naranjas, limones y mandarinas para mayoristas y distribuidores. Variedades y calendario de recolección.", alternates: { canonical: "/" } };
 const phases = PAGES.find((p) => p.slug === "nuestro-trabajo")!.blocks;
 const PH = ["fa-tractor", "fa-handshake", "fa-truck-fast"];
 const facts = [["fa-location-dot", "Origen en la Región de Murcia"], ["fa-seedling", "Producción propia y aprovisionamiento"], ["fa-truck-fast", "Venta profesional por volumen"]];
