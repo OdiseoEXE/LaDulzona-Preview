@@ -1,12 +1,12 @@
 ﻿const contacts = [
   {
-    name: "Socio 1",
+    name: "Atención comercial",
     phone: "+34 643 57 76 25",
     tel: "+34643577625",
     whatsapp: "34643577625",
   },
   {
-    name: "Socio 2",
+    name: "Atención comercial",
     phone: "+34 624 87 80 40",
     tel: "+34624878040",
     whatsapp: "34624878040",
