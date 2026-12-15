@@ -77,7 +77,7 @@ export default async function Page({ params }: P) {
         <Section>
           <div className="max-w-4xl">
             <p className="k">Contacto directo</p>
-            <h2 className="mb-6 text-3xl">Habla directamente con nuestros socios</h2>
+            <h2 className="mb-6 text-3xl">Habla directamente con nosotros</h2>
             <ContactPhones />
           </div>
         </Section>
